@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINESCOPE — Find Your Minecraft Server</title>
+<meta name="description" content="Discover Minecraft Java and Bedrock servers by game mode.">
+<style>
+:root{--bg:#0b120e;--panel:#121e17;--panel2:#17271d;--line:#294331;--green:#65df83;--muted:#a8b9ad;--white:#f2fff5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#173522 0,transparent 35%),var(--bg);color:var(--white);font:16px/1.5 system-ui,Arial,sans-serif}
+header{padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--green)}nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+main{max-width:1120px;margin:auto;padding:38px 20px 70px}.hero{padding:36px 0 28px}.eyebrow{color:var(--green);font-weight:700;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}.hero p,.muted{color:var(--muted)}.hero p{max-width:650px}
+.panel{background:linear-gradient(145deg,var(--panel),#101a14);border:1px solid var(--line);border-radius:18px;padding:20px;margin:22px 0}
+h2{margin:0 0 14px;font-size:23px}.modes{display:flex;gap:9px;flex-wrap:wrap}.chip,button,select,input,textarea{font:inherit}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--white);padding:9px 14px;border-radius:999px;cursor:pointer}
+.chip.active{background:#1f5c31;border-color:var(--green);color:#fff}
+button.primary{background:var(--green);color:#092010;border:0;font-weight:800;padding:11px 17px;border-radius:10px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white);padding:10px 15px;border-radius:10px;cursor:pointer}
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:16px 0}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;background:#0c1710;border:1px solid var(--line);color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.server{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;gap:10px}
+.server h3{margin:0;font-size:19px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:12px;color:#c6f8d0;background:#1b3523;border:1px solid #315c3b;padding:3px 8px;border-radius:99px}
+.ip{font-family:ui-monospace,monospace;color:#d7e9dc;background:#0a140e;padding:9px;border-radius:8px;overflow-wrap:anywhere}
+.server-actions{display:flex;gap:8px;margin-top:auto}.server-actions button{flex:1}
+.locked{border-style:dashed;text-align:center}.locked .lock{font-size:30px}
+label{display:block;margin:12px 0 6px;color:#d6e7da}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:600px){.filters,.two{grid-template-columns:1fr}nav a{margin-left:8px}}
+</style>
+</head>
+<body>
+<header><div class="logo">⛏ MINESCOPE</div><nav><a href="#servers">Servers</a><a href="#submit">Suggest a server</a><a href="#premium">Premium</a></nav></header>
+<main>
+<section class="hero">
+<div style="margin-bottom:26px;padding:20px 22px;border:1px solid var(--green);border-radius:16px;background:linear-gradient(120deg,#183b24,#102017)">
+  <div style="font-size:clamp(21px,4vw,32px);font-weight:950;line-height:1.2;color:var(--green);letter-spacing:.3px">MADE BY THE IDEA OF SHUBHAM AND MAYANK</div>
+  <div style="font-size:clamp(18px,3vw,25px);font-weight:850;color:#f2fff5;margin-top:8px">CREATED BY SHUBHAM</div>
+</div>
+<div class="eyebrow">YOUR NEXT WORLD STARTS HERE</div><h1>Find your next<br><span style="color:var(--green)">Minecraft server.</span></h1><p>Explore community servers by game mode and edition. Listings are discovery suggestions, not a guarantee of live status or access rules—check each server's official information before joining.</p></section>
+
+<section class="panel" id="visitor-counter" aria-live="polite">
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div style="font-size:32px" aria-hidden="true">👥</div>
+    <div style="flex:1;min-width:180px">
+      <div class="eyebrow">MINESCOPE COMMUNITY</div>
+      <h2 style="margin:3px 0">Website visitors</h2>
+      <div id="visitorCount" style="font-size:clamp(30px,5vw,42px);font-weight:900;color:var(--green)">—</div>
+      <p id="visitorStatus" class="note" style="margin:2px 0 0">Visitor counter will activate after the website analytics backend is connected.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-label="Game mode selection">
+<h2>Choose a game mode</h2>
+<div class="modes" id="modeChips">
+<button class="chip active" data-mode="All">All</button>
+<button class="chip" data-mode="PvP">PvP</button>
+<button class="chip" data-mode="Peaceful">Peaceful</button>
+<button class="chip" data-mode="Survival">Survival</button>
+<button class="chip" data-mode="Creative">Creative</button>
+</div>
+<div id="extraModes" class="modes hidden" style="margin-top:10px">
+<button class="chip" data-mode="SkyBlock">SkyBlock</button><button class="chip" data-mode="BedWars">BedWars</button>
+<button class="chip" data-mode="SkyWars">SkyWars</button><button class="chip" data-mode="Factions">Factions</button>
+<button class="chip" data-mode="Prison">Prison</button><button class="chip" data-mode="SMP">SMP</button>
+<button class="chip" data-mode="Anarchy">Anarchy</button><button class="chip" data-mode="Minigames">Minigames</button>
+</div>
+<button class="secondary" id="moreModes" style="margin-top:13px">Show more game modes ＋</button>
+</section>
+
+<section id="servers">
+<h2>Explore servers</h2>
+<div class="filters"><input id="search" placeholder="Search server name or IP…"><select id="edition"><option value="All">Java + Bedrock</option><option>Java</option><option>Bedrock</option></select></div>
+<div class="grid" id="serverGrid"></div>
+<p id="empty" class="muted hidden">No servers match those filters. Try another game mode or search.</p>
+<div style="text-align:center;margin:22px"><button class="secondary" id="showMore">Show more servers ↓</button></div>
+<p class="note">Server names and addresses below are public examples. Availability, supported versions, game modes and account-access policies can change. Confirm details with the server's official site.</p>
+</section>
+
+<section class="panel" id="submit">
+<h2>Suggest a server</h2>
+<p class="muted">Know a good public server? Send its details for review. Only approved suggestions should be added to the public directory.</p>
+<form id="suggestForm">
+<div class="two"><div><label for="sname">Server name</label><input id="sname" required maxlength="70" placeholder="Server name"></div><div><label for="sip">Server IP / address</label><input id="sip" required maxlength="160" placeholder="play.example.net"></div></div>
+<div class="two"><div><label for="sEdition">Edition</label><select id="sEdition"><option>Java</option><option>Bedrock</option><option>Java + Bedrock</option></select></div><div><label for="sMode">Main game mode</label><select id="sMode"><option>PvP</option><option>Peaceful</option><option>Survival</option><option>Creative</option><option>SkyBlock</option><option>BedWars</option><option>SkyWars</option><option>Factions</option><option>Prison</option><option>SMP</option><option>Anarchy</option><option>Minigames</option></select></div></div>
+<label for="sLink">Official website (optional)</label><input id="sLink" placeholder="https://…">
+<label for="sNotes">Extra details (optional)</label><textarea id="sNotes" rows="3" maxlength="500" placeholder="Version, region, or other useful details"></textarea>
+<button class="primary" type="submit" style="margin-top:14px">Prepare submission</button>
+<p id="formMsg" class="note" role="status">Demo form: submissions are not sent or stored online yet. The database and Gmail approval backend must be connected before public submissions work.</p>
+</form>
+</section>
+
+<section class="panel locked" id="premium"><div class="lock">🔒</div><h2>Premium server picks</h2><p class="muted">Unlock a curated premium list in a future update.</p><strong>Premium — coming soon</strong><p class="note">No payment is collected on this demo website.</p></section>
+</main>
+<footer><span class="note">MINESCOPE is an independent community discovery project.</span></footer>
+<script>
+// Add the deployed visitor-counter API URL here after backend setup.
+// Until then, no fake visitor total is displayed.
+const MINESCOPE_VISITOR_API = "";
+async function loadVisitorCount(){
+  const countEl = document.getElementById("visitorCount");
+  const statusEl = document.getElementById("visitorStatus");
+  if(!MINESCOPE_VISITOR_API){
+    countEl.textContent = "Not connected";
+    statusEl.textContent = "Real visitor counting will start after we connect the free counter backend. No estimated or fake number is shown.";
+    return;
+  }
+  try{
+    const response = await fetch(MINESCOPE_VISITOR_API, {method:"GET", cache:"no-store"});
+    if(!response.ok) throw new Error("Counter request failed");
+    const data = await response.json();
+    if(typeof data.count !== "number" || !Number.isFinite(data.count)) throw new Error("Invalid counter response");
+    countEl.textContent = data.count.toLocaleString();
+    statusEl.textContent = "Total visits recorded by MINESCOPE.";
+  }catch(error){
+    countEl.textContent = "Unavailable";
+    statusEl.textContent = "Visitor counter could not be reached. Please try again later.";
+  }
+}
+loadVisitorCount();
+
+const servers=[
+{name:"Hypixel",ip:"mc.hypixel.net",edition:"Java",modes:["PvP","BedWars","SkyWars","Minigames"],site:"https://hypixel.net"},
+{name:"CubeCraft",ip:"play.cubecraft.net",edition:"Java + Bedrock",modes:["BedWars","SkyWars","Minigames"],site:"https://cubecraft.net"},
+{name:"The Hive",ip:"geo.hivebedrock.network",edition:"Bedrock",modes:["PvP","BedWars","SkyWars","Minigames"],site:"https://playhive.com"},
+{name:"Wynncraft",ip:"play.wynncraft.com",edition:"Java",modes:["PvE","Adventure"],site:"https://wynncraft.com"},
+{name:"Complex Gaming",ip:"hub.mc-complex.com",edition:"Java",modes:["Survival","Factions","Prison","Pixelmon"],site:"https://www.mc-complex.com"},
+{name:"ManaCube",ip:"play.manacube.com",edition:"Java",modes:["Parkour","Survival","SkyBlock","Prison"],site:"https://manacube.com"},
+{name:"Purple Prison",ip:"PURPLEPRISON.NET",edition:"Java",modes:["Prison","PvP"],site:"https://purpleprison.net"},
+{name:"Lifeboat",ip:"play.lbsg.net",edition:"Bedrock",modes:["Survival","PvP","Minigames"],site:"https://www.lbsg.net"},
+{name:"GommeHD",ip:"GommeHD.net",edition:"Java",modes:["BedWars","PvP","Minigames"],site:"https://www.gommehd.net"},
+{name:"DonutSMP",ip:"donutsmp.net",edition:"Java",modes:["SMP","Survival","PvP"],site:"https://donutsmp.net"},
+{name:"EarthMC",ip:"play.earthmc.net",edition:"Java",modes:["SMP","Survival"],site:"https://earthmc.net"},
+{name:"PikaNetwork",ip:"play.pika-network.net",edition:"Java",modes:["BedWars","SkyWars","Factions","Prison","Survival"],site:"https://pika-network.net"}
+];
+let activeMode="All", visible=6;
+const grid=document.getElementById("serverGrid");
+function filtered(){const q=document.getElementById("search").value.toLowerCase(), ed=document.getElementById("edition").value;
+return servers.filter(s=>(activeMode==="All"||s.modes.includes(activeMode))&&(ed==="All"||s.edition===ed||s.edition==="Java + Bedrock")&&(s.name.toLowerCase().includes(q)||s.ip.toLowerCase().includes(q)));}
+function render(){const items=filtered();grid.innerHTML="";items.slice(0,visible).forEach(s=>{const card=document.createElement("article");card.className="server";
+const title=document.createElement("h3");title.textContent=s.name;card.append(title);
+const tags=document.createElement("div");tags.className="tags";[s.edition,...s.modes.slice(0,3)].forEach(t=>{const b=document.createElement("span");b.className="tag";b.textContent=t;tags.append(b)});card.append(tags);
+const ip=document.createElement("div");ip.className="ip";ip.textContent=s.ip;card.append(ip);
+const actions=document.createElement("div");actions.className="server-actions";
+const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy IP";copy.onclick=async()=>{try{await navigator.clipboard.writeText(s.ip);copy.textContent="Copied!";setTimeout(()=>copy.textContent="Copy IP",1300)}catch{copy.textContent="Select IP above"}};
+const site=document.createElement("button");site.className="secondary";site.textContent="Official site";site.onclick=()=>window.open(s.site,"_blank","noopener");
+actions.append(copy,site);card.append(actions);grid.append(card);});
+document.getElementById("empty").classList.toggle("hidden",items.length!==0);
+document.getElementById("showMore").classList.toggle("hidden",items.length<=visible);
+}
+document.querySelectorAll("#modeChips .chip,#extraModes .chip").forEach(b=>b.addEventListener("click",()=>{activeMode=b.dataset.mode;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));visible=6;render();}));
+document.getElementById("moreModes").onclick=()=>{const x=document.getElementById("extraModes");const open=x.classList.toggle("hidden")===false;document.getElementById("moreModes").textContent=open?"Show fewer game modes −":"Show more game modes ＋";};
+document.getElementById("showMore").onclick=()=>{visible+=6;render()};
+document.getElementById("search").oninput=()=>{visible=6;render()};
+document.getElementById("edition").onchange=()=>{visible=6;render()};
+document.getElementById("suggestForm").onsubmit=e=>{e.preventDefault();document.getElementById("formMsg").textContent="Your details are ready, but this demo cannot send them yet. Connect the database and Gmail approval backend before using this form with real players.";};
+render();
+</script>
+</body></html>
